@@ -45,97 +45,117 @@ struct MainTabView: View {
     }
 }
 
-// MARK: - 1. ホーム画面 (HomeView)
+// MARK: - 1. ホーム画面 (HomeView) - デザイン刷新
 struct HomeView: View {
     @ObservedObject var viewModel: WorkoutViewModel
     @State private var showingSettings = false
     @State private var showingAddSheet = false
-    @State private var isEditing = false
     
     var body: some View {
         NavigationStack {
             ZStack {
+                // 背景
                 Color.darkBackground.ignoresSafeArea()
                 
                 VStack(spacing: 0) {
+                    // カスタムヘッダー (既存のものを再利用)
                     HomeHeaderView(viewModel: viewModel)
+                        .padding(.bottom, 10)
                     
                     let exercises = viewModel.getTodayExercises()
                     
                     if exercises.isEmpty {
                         RestDayView(action: { showingAddSheet = true })
                     } else {
-                        List {
-                            ForEach(exercises) { exercise in
-                                ZStack {
-                                    ExerciseCard(exercise: exercise, viewModel: viewModel)
-                                    // 遷移リンク（透明）
-                                    NavigationLink(destination: ExerciseDetailView(exercise: exercise)) { EmptyView() }.opacity(0)
-                                    // チェックボタン（最前面）
-                                    HStack {
-                                        Spacer()
-                                        CheckButton(isCompleted: viewModel.isMachineCompleted(exercise.name)) {
-                                            viewModel.toggleMachine(exercise.name)
+                        // Listを廃止し、より柔軟なデザインのためにScrollView + LazyVStackを採用
+                        ScrollView {
+                            LazyVStack(spacing: 16) {
+                                // 今日の日付セクションタイトル
+                                HStack {
+                                    Text("TODAY'S MENU")
+                                        .font(.caption).bold().tracking(2)
+                                        .foregroundColor(.gray)
+                                    Spacer()
+                                    // 編集モードへの遷移（簡易版）
+                                    Button(action: { showingAddSheet = true }) {
+                                        Text("編集・追加")
+                                            .font(.caption).bold()
+                                            .foregroundColor(.accentColor)
+                                    }
+                                }
+                                .padding(.horizontal)
+                                .padding(.top, 10)
+                                
+                                ForEach(exercises) { exercise in
+                                    // ナビゲーションリンクとカード
+                                    NavigationLink(destination: ExerciseDetailView(exercise: exercise)) {
+                                        ModernExerciseCardView(
+                                            exercise: exercise,
+                                            isCompleted: viewModel.isMachineCompleted(exercise.name),
+                                            onToggle: {
+                                                // バイブレーションとトグル
+                                                let generator = UIImpactFeedbackGenerator(style: .medium)
+                                                generator.impactOccurred()
+                                                viewModel.toggleMachine(exercise.name)
+                                            }
+                                        )
+                                    }
+                                    .buttonStyle(PlainButtonStyle()) // NavigationLinkのハイライト消去
+                                    .contextMenu {
+                                        // 長押しで削除機能を提供（ListのonDeleteの代わり）
+                                        Button(role: .destructive) {
+                                            deleteExercise(exercise)
+                                        } label: {
+                                            Label("メニューから削除", systemImage: "trash")
                                         }
                                     }
-                                    .padding(.trailing, 16)
                                 }
-                                .listRowSeparator(.hidden)
-                                .listRowBackground(Color.clear)
-                                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                                
+                                // 下部の余白（フローティングタイマー用）
+                                Color.clear.frame(height: 100)
                             }
-                            .onDelete { idx in
-                                var list = exercises; list.remove(atOffsets: idx)
-                                let wd = Calendar.current.component(.weekday, from: Date())
-                                viewModel.updateMenu(for: wd, exercises: list)
-                            }
-                            .onMove { src, dst in
-                                var list = exercises; list.move(fromOffsets: src, toOffset: dst)
-                                let wd = Calendar.current.component(.weekday, from: Date())
-                                viewModel.updateMenu(for: wd, exercises: list)
-                            }
-                            
-                            // 追加ボタン
-                            Button(action: { showingAddSheet = true }) {
-                                HStack {
-                                    Image(systemName: "plus")
-                                    Text("種目を追加")
-                                }
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(Color.cardBackground)
-                                .cornerRadius(12)
-                                .foregroundColor(.white)
-                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.white.opacity(0.2), lineWidth: 1))
-                            }
-                            .listRowBackground(Color.clear)
-                            .padding(.top, 10)
+                            .padding(.horizontal)
                         }
-                        .listStyle(.plain)
-                        .environment(\.editMode, .constant(isEditing ? .active : .inactive))
                     }
                 }
             }
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Text("GYM ROUTINE").font(.headline).bold().foregroundColor(.white)
-                }
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button(action: { showingSettings = true }) { Image(systemName: "gearshape.fill").foregroundColor(.white) }
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    if !viewModel.getTodayExercises().isEmpty {
-                        Button(isEditing ? "完了" : "編集") { withAnimation { isEditing.toggle() } }.foregroundColor(.accentColor)
-                    }
-                }
+            .navigationBarHidden(true) // デフォルトのナビバーを隠してカスタムヘッダーを強調
+            .sheet(isPresented: $showingSettings) {
+                SettingsView(viewModel: viewModel)
             }
-            .sheet(isPresented: $showingSettings) { SettingsView(viewModel: viewModel) }
             .sheet(isPresented: $showingAddSheet) {
                 NavigationStack {
                     AllExercisesView(viewModel: viewModel, isSelectionMode: true)
                 }
             }
+            
+            // 設定ボタン（ヘッダーの上に配置）
+            VStack {
+                HStack {
+                    Button(action: { showingSettings = true }) {
+                        Image(systemName: "gearshape.fill")
+                            .font(.title3)
+                            .foregroundColor(.gray)
+                            .padding()
+                            .background(Color.black.opacity(0.3))
+                            .clipShape(Circle())
+                    }
+                    Spacer()
+                }
+                Spacer()
+            }
+            .padding(.top, 50) // ノッチ回避
+            .padding(.leading, 16)
+        }
+    }
+    
+    // 削除ロジック
+    private func deleteExercise(_ exercise: Exercise) {
+        let wd = Calendar.current.component(.weekday, from: Date())
+        var currentMenu = viewModel.getTodayExercises()
+        if let index = currentMenu.firstIndex(where: { $0.id == exercise.id }) {
+            currentMenu.remove(at: index)
+            viewModel.updateMenu(for: wd, exercises: currentMenu)
         }
     }
 }
@@ -447,7 +467,8 @@ struct AllExercisesView: View {
     }
 }
 
-// MARK: - 共通: カード部品 (ExerciseCard)
+// MARK: - 共通: カード部品 (ExerciseCard - Legacy)
+// ライブラリ画面等でまだ使用する可能性があるため残すが、HomeViewはModern版を使用
 struct ExerciseCard: View {
     let exercise: Exercise
     @ObservedObject var viewModel: WorkoutViewModel
@@ -541,7 +562,6 @@ struct SettingsView: View {
     }
 }
 
-// DaySettingEditor, ExerciseDetailView なども同様に背景色 `.darkBackground` を適用してください（省略）
 struct ExerciseDetailView: View {
     let exercise: Exercise
     var body: some View {

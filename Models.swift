@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-// MARK: - Color Hex Initializer (ここに定義を追加してエラーを解消)
+// MARK: - Color Hex Initializer
 extension Color {
     init(hex: String) {
         let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
@@ -140,6 +140,29 @@ struct WorkoutData {
         Exercise(part: .abs, name: "肘つきレッグレイズ", equipment: "アシストディップ＆チン", targetPart: "腹直筋下部", imageName: "img_abs_captain_chair", imageURL: nil, description: "肘で体を固定して行います．通常のレッグレイズより腹筋に集中しやすい種目です．")
     ]
     
+    // ダンベル & ベンチ種目
+    static let dumbbellExercises: [Exercise] = [
+        // --- 胸 ---
+        Exercise(part: .chest, name: "ダンベルプレス", equipment: "ダンベル・ベンチ", targetPart: "大胸筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80", description: "ベンチに仰向けになり，ダンベルを押し上げます．バーベルより可動域を広く取れます．"),
+        Exercise(part: .chest, name: "ダンベルフライ", equipment: "ダンベル・ベンチ", targetPart: "大胸筋内側", imageName: "", imageURL: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80", description: "肘を少し曲げた状態で，腕を大きく開いて胸をストレッチさせます．"),
+        
+        // --- 背中 ---
+        Exercise(part: .back, name: "ワンハンドローイング", equipment: "ダンベル・ベンチ", targetPart: "広背筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=400&q=80", description: "片手と片膝をベンチにつき，ダンベルを骨盤の方へ引き上げます．"),
+        Exercise(part: .back, name: "ダンベルプルオーバー", equipment: "ダンベル・ベンチ", targetPart: "広背筋・大胸筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=400&q=80", description: "仰向けの状態で，ダンベルを頭の後ろへ下ろしていきます．縦のストレッチに効果的．"),
+
+        // --- 肩 ---
+        Exercise(part: .shoulder, name: "シーテッドダンベルプレス", equipment: "ダンベル・ベンチ(背もたれ)", targetPart: "三角筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80", description: "座った状態でダンベルを頭上へ押し上げます．反動を使わずに肩に集中できます．"),
+        Exercise(part: .shoulder, name: "アーノルドプレス", equipment: "ダンベル・ベンチ", targetPart: "三角筋前・中部", imageName: "", imageURL: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", description: "手のひらを自分に向けた状態から，回転させながら押し上げます．"),
+
+        // --- 腕 ---
+        Exercise(part: .arms, name: "インクラインカール", equipment: "ダンベル・ベンチ(斜め)", targetPart: "上腕二頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80", description: "背もたれを斜めにしてカールを行います．腕が後ろに残るためストレッチがかかります．"),
+        Exercise(part: .arms, name: "フレンチプレス", equipment: "ダンベル・ベンチ", targetPart: "上腕三頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", description: "頭の後ろでダンベルを上下させます．二の腕の引き締めに最適．"),
+
+        // --- 脚 ---
+        Exercise(part: .legs, name: "ブルガリアンスクワット", equipment: "ダンベル・ベンチ", targetPart: "大臀筋・ハム", imageName: "", imageURL: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80", description: "片足をベンチに乗せて行うスクワット．ヒップアップに非常に効果的です．"),
+        Exercise(part: .legs, name: "ゴブレットスクワット", equipment: "ダンベル", targetPart: "大腿四頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=400&q=80", description: "ダンベルを胸の前で抱えて深くしゃがみます．フォームが安定しやすい種目．")
+    ]
+    
     // マシン種目 (Web Images)
     static let machineExercises: [Exercise] = [
         // --- 胸 ---
@@ -170,8 +193,10 @@ struct WorkoutData {
         Exercise(part: .other, name: "ケトルベル", equipment: "ケトルベル", targetPart: "全身", imageName: "", imageURL: "https://images.unsplash.com/photo-1517963879466-e825c2cbd39b?w=400&q=80", description: "スイングなどの全身運動に使用します．")
     ]
     
-    static var allExercises: [Exercise] { basicExercises + machineExercises }
+    // 【重要】全ての種目を結合したリスト
+    static var allExercises: [Exercise] { basicExercises + dumbbellExercises + machineExercises }
     
+    // 【修正】全ての定義済み種目（基本+ダンベル+マシン）を対象にメニューを生成する
     static func getDefaultExercises(for parts: [BodyPart]) -> [Exercise] {
         let sortedParts = parts.sorted { p1, p2 in
             let i1 = BodyPart.allCases.firstIndex(of: p1) ?? 0
@@ -179,8 +204,12 @@ struct WorkoutData {
             return i1 < i2
         }
         var result: [Exercise] = []
+        
+        // ここで必ず `allExercises` を使う（basic + dumbbell + machine）
+        let candidateExercises = allExercises
+        
         for part in sortedParts {
-            result.append(contentsOf: basicExercises.filter { $0.part == part })
+            result.append(contentsOf: candidateExercises.filter { $0.part == part })
         }
         return result
     }

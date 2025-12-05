@@ -169,3 +169,112 @@ struct FloatingTimerView: View {
         }
     }
 }
+
+// MARK: - 【追加】新しいモダンなカードデザイン
+struct ModernExerciseCardView: View {
+    let exercise: Exercise
+    let isCompleted: Bool
+    let onToggle: () -> Void
+    
+    var body: some View {
+        HStack(spacing: 0) {
+            // 左側：画像エリア
+            ZStack {
+                if exercise.hasLocalImage {
+                    Image(exercise.imageName)
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                } else if let urlStr = exercise.imageURL, let url = URL(string: urlStr) {
+                    AsyncImage(url: url) { ph in
+                        if let img = ph.image {
+                            img.resizable().aspectRatio(contentMode: .fill)
+                        } else {
+                            Color.gray.opacity(0.3)
+                        }
+                    }
+                } else {
+                    ZStack {
+                        Color.black
+                        Image(systemName: exercise.part.iconName)
+                            .font(.largeTitle)
+                            .foregroundColor(exercise.part.color)
+                    }
+                }
+                
+                // グラデーションオーバーレイ（文字を見やすく）
+                LinearGradient(
+                    colors: [.black.opacity(0.6), .clear],
+                    startPoint: .bottom,
+                    endPoint: .top
+                )
+            }
+            .frame(width: 100, height: 100)
+            .clipped()
+            
+            // 右側：情報エリア
+            ZStack {
+                // 背景（すりガラス風 + わずかなグラデーション）
+                Color.cardBackground.opacity(0.95)
+                
+                HStack {
+                    VStack(alignment: .leading, spacing: 6) {
+                        // 部位タグ
+                        Text(exercise.part.rawValue)
+                            .font(.caption2).bold()
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(
+                                Capsule()
+                                    .fill(exercise.part.color.opacity(0.2))
+                                    .overlay(Capsule().stroke(exercise.part.color, lineWidth: 1))
+                            )
+                            .foregroundColor(exercise.part.color)
+                        
+                        Text(exercise.name)
+                            .font(.system(size: 16, weight: .bold)) // 少しサイズ調整
+                            .foregroundColor(.white)
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
+                        
+                        Text(exercise.equipment)
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                            .lineLimit(1)
+                    }
+                    Spacer()
+                    
+                    // チェックボタン
+                    Button(action: onToggle) {
+                        ZStack {
+                            Circle()
+                                .stroke(isCompleted ? exercise.part.color : Color.gray.opacity(0.5), lineWidth: 2)
+                                .frame(width: 36, height: 36)
+                            
+                            if isCompleted {
+                                Circle()
+                                    .fill(exercise.part.color)
+                                    .frame(width: 24, height: 24)
+                                    .shadow(color: exercise.part.color.opacity(0.6), radius: 8, x: 0, y: 0) // 発光エフェクト
+                                Image(systemName: "checkmark")
+                                    .font(.caption).bold()
+                                    .foregroundColor(.black)
+                            }
+                        }
+                    }
+                    .buttonStyle(PlainButtonStyle()) // リスト内での誤タップ防止
+                }
+                .padding(.horizontal, 12)
+            }
+        }
+        .frame(height: 100)
+        .cornerRadius(16)
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(Color.white.opacity(0.1), lineWidth: 1)
+        )
+        // 完了時は少し薄くして達成感を演出
+        .opacity(isCompleted ? 0.6 : 1.0)
+        .animation(.spring(), value: isCompleted)
+        .shadow(color: Color.black.opacity(0.3), radius: 10, x: 0, y: 5)
+    }
+}
