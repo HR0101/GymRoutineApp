@@ -17,10 +17,13 @@ class WorkoutViewModel: ObservableObject {
     @Published var userMenus: [Int: [Exercise]] = [:] { didSet { saveUserMenus() } }
     
     // ----------------------------
-    // 今日の記録 & 履歴
+    // 今日の記録 & 履歴 & 重量設定
     // ----------------------------
     @Published var completedMachinesLog: [String: Set<String>] = [:] { didSet { saveMachineLog(); updateHistory() } }
     @Published var workoutHistory: [WorkoutRecord] = [] // カレンダー用
+    
+    // 種目ごとの重量設定 (種目名: 重量文字列)
+    @Published var exerciseWeights: [String: String] = [:] { didSet { saveWeights() } }
     
     // ----------------------------
     // タイマー機能
@@ -35,6 +38,7 @@ class WorkoutViewModel: ObservableObject {
     private let kMenus = "UserWeeklyMenus"
     private let kLog = "CompletedMachinesLog"
     private let kHistory = "WorkoutHistory"
+    private let kWeights = "ExerciseWeights"
     
     init() {
         loadData()
@@ -95,6 +99,23 @@ class WorkoutViewModel: ObservableObject {
         return WorkoutData.getDefaultExercises(for: parts)
     }
     
+    // MARK: - Logic: Reorder
+    func reorderTodayExercises(from source: IndexSet, to destination: Int) {
+        let weekday = Calendar.current.component(.weekday, from: Date())
+        var currentExercises = getTodayExercises()
+        currentExercises.move(fromOffsets: source, toOffset: destination)
+        userMenus[weekday] = currentExercises
+    }
+    
+    // MARK: - Logic: Weights (重量管理)
+    func updateWeight(for exerciseName: String, weight: String) {
+        exerciseWeights[exerciseName] = weight
+    }
+    
+    func getWeight(for exerciseName: String) -> String {
+        return exerciseWeights[exerciseName] ?? ""
+    }
+    
     // MARK: - Logic: Progress & History
     private var todayString: String {
         let formatter = DateFormatter()
@@ -112,28 +133,23 @@ class WorkoutViewModel: ObservableObject {
         return completedMachinesLog[todayString]?.contains(machineName) ?? false
     }
     
-    // 部位ごとの達成数（種目数）
     func getProgressCount(for part: BodyPart) -> Int {
         let completed = completedMachinesLog[todayString] ?? []
         let exercises = WorkoutData.allExercises.filter { $0.part == part }
-        // 名前で一致判定
         let count = exercises.filter { completed.contains($0.name) }.count
         return count
     }
     
-    // 部位ごとの進捗率 (0.0 ~ 1.0)
     func getPartProgress(part: BodyPart) -> Double {
         let count = getProgressCount(for: part)
         let target = part.targetCount
         return target > 0 ? Double(count) / Double(target) : 0
     }
     
-    // 部位達成判定
     func isPartCompleted(_ part: BodyPart) -> Bool {
         return getPartProgress(part: part) >= 1.0
     }
     
-    // 【修正】ここが不足していました：目標(3部位以上)をクリアした部位の総数
     var completedPartsCount: Int {
         return BodyPart.allCases.filter { part in
             guard part.targetCount > 0 else { return false }
@@ -141,14 +157,12 @@ class WorkoutViewModel: ObservableObject {
         }.count
     }
     
-    // 履歴更新（達成した部位を記録）
     private func updateHistory() {
         let completedParts = BodyPart.allCases.filter { isPartCompleted($0) }
         
-        // 今日のレコードを更新または作成
         if let index = workoutHistory.firstIndex(where: { $0.dateString == todayString }) {
             if completedParts.isEmpty {
-                 workoutHistory.remove(at: index) // 何も達成してなければ削除
+                 workoutHistory.remove(at: index)
             } else {
                 workoutHistory[index] = WorkoutRecord(dateString: todayString, completedParts: Set(completedParts))
             }
@@ -161,22 +175,36 @@ class WorkoutViewModel: ObservableObject {
     
     // MARK: - Logic: Schedule Editing
     func updateMenu(for weekday: Int, exercises: [Exercise]) { userMenus[weekday] = exercises }
+    
     func addExercise(_ exercise: Exercise, to weekday: Int) {
         var currentMenu = userMenus[weekday] ?? generateDefaultMenu(for: weekday)
+        
+        // 重複していなければ追加
         if !currentMenu.contains(where: { $0.name == exercise.name }) {
             currentMenu.append(exercise)
+            
+            // 【修正】追加後に部位順（BodyPartの定義順）でソートして、まとまりを作る
+            currentMenu.sort { ex1, ex2 in
+                let idx1 = BodyPart.allCases.firstIndex(of: ex1.part) ?? 999
+                let idx2 = BodyPart.allCases.firstIndex(of: ex2.part) ?? 999
+                return idx1 < idx2
+            }
+            
             userMenus[weekday] = currentMenu
         }
     }
+    
     func setParts(_ parts: Set<BodyPart>, for weekday: Int) {
         weeklySchedule[weekday] = parts
         userMenus[weekday] = WorkoutData.getDefaultExercises(for: Array(parts))
     }
+    
     func togglePart(_ part: BodyPart, for weekday: Int) {
         var set = weeklySchedule[weekday] ?? []
         if set.contains(part) { set.remove(part) } else { set.insert(part) }
         setParts(set, for: weekday)
     }
+    
     func hasPart(_ part: BodyPart, on weekday: Int) -> Bool { weeklySchedule[weekday]?.contains(part) ?? false }
     
     // MARK: - Helpers
@@ -190,9 +218,12 @@ class WorkoutViewModel: ObservableObject {
         if let d = UserDefaults.standard.data(forKey: kMenus), let v = try? JSONDecoder().decode([Int: [Exercise]].self, from: d) { userMenus = v }
         if let d = UserDefaults.standard.data(forKey: kLog), let v = try? JSONDecoder().decode([String: Set<String>].self, from: d) { completedMachinesLog = v }
         if let d = UserDefaults.standard.data(forKey: kHistory), let v = try? JSONDecoder().decode([WorkoutRecord].self, from: d) { workoutHistory = v }
+        if let d = UserDefaults.standard.data(forKey: kWeights), let v = try? JSONDecoder().decode([String: String].self, from: d) { exerciseWeights = v }
     }
+    
     private func saveSchedule() { if let d = try? JSONEncoder().encode(weeklySchedule) { UserDefaults.standard.set(d, forKey: kSchedule) } }
     private func saveUserMenus() { if let d = try? JSONEncoder().encode(userMenus) { UserDefaults.standard.set(d, forKey: kMenus) } }
     private func saveMachineLog() { if let d = try? JSONEncoder().encode(completedMachinesLog) { UserDefaults.standard.set(d, forKey: kLog) } }
     private func saveHistory() { if let d = try? JSONEncoder().encode(workoutHistory) { UserDefaults.standard.set(d, forKey: kHistory) } }
+    private func saveWeights() { if let d = try? JSONEncoder().encode(exerciseWeights) { UserDefaults.standard.set(d, forKey: kWeights) } }
 }

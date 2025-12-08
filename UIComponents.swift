@@ -99,7 +99,6 @@ struct FloatingTimerView: View {
                     VStack(spacing: 8) {
                         // 時間表示
                         Text(viewModel.timeString(time: viewModel.timeRemaining))
-                            // 【修正箇所】weightではなく、モディファイアとしてmonospacedDigit()を適用
                             .font(.system(size: 24, weight: .bold).monospacedDigit())
                             .foregroundColor(.white)
                             .padding(.horizontal, 20)
@@ -170,7 +169,7 @@ struct FloatingTimerView: View {
     }
 }
 
-// MARK: - 【追加】新しいモダンなカードデザイン
+// MARK: - 新しいモダンなカードデザイン (タップ領域修正版)
 struct ModernExerciseCardView: View {
     let exercise: Exercise
     let isCompleted: Bool
@@ -201,7 +200,7 @@ struct ModernExerciseCardView: View {
                     }
                 }
                 
-                // グラデーションオーバーレイ（文字を見やすく）
+                // グラデーションオーバーレイ
                 LinearGradient(
                     colors: [.black.opacity(0.6), .clear],
                     startPoint: .bottom,
@@ -213,7 +212,7 @@ struct ModernExerciseCardView: View {
             
             // 右側：情報エリア
             ZStack {
-                // 背景（すりガラス風 + わずかなグラデーション）
+                // 背景
                 Color.cardBackground.opacity(0.95)
                 
                 HStack {
@@ -231,7 +230,7 @@ struct ModernExerciseCardView: View {
                             .foregroundColor(exercise.part.color)
                         
                         Text(exercise.name)
-                            .font(.system(size: 16, weight: .bold)) // 少しサイズ調整
+                            .font(.system(size: 16, weight: .bold))
                             .foregroundColor(.white)
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
@@ -243,9 +242,13 @@ struct ModernExerciseCardView: View {
                     }
                     Spacer()
                     
-                    // チェックボタン
+                    // チェックボタン (タップ領域拡大)
                     Button(action: onToggle) {
                         ZStack {
+                            // ヒットエリアを広げるための透明な背景
+                            Color.black.opacity(0.001)
+                                .frame(width: 50, height: 50)
+                            
                             Circle()
                                 .stroke(isCompleted ? exercise.part.color : Color.gray.opacity(0.5), lineWidth: 2)
                                 .frame(width: 36, height: 36)
@@ -254,7 +257,7 @@ struct ModernExerciseCardView: View {
                                 Circle()
                                     .fill(exercise.part.color)
                                     .frame(width: 24, height: 24)
-                                    .shadow(color: exercise.part.color.opacity(0.6), radius: 8, x: 0, y: 0) // 発光エフェクト
+                                    .shadow(color: exercise.part.color.opacity(0.6), radius: 8, x: 0, y: 0)
                                 Image(systemName: "checkmark")
                                     .font(.caption).bold()
                                     .foregroundColor(.black)
@@ -262,6 +265,7 @@ struct ModernExerciseCardView: View {
                         }
                     }
                     .buttonStyle(PlainButtonStyle()) // リスト内での誤タップ防止
+                    .contentShape(Rectangle()) // 透明部分も含めてタップ可能にする
                 }
                 .padding(.horizontal, 12)
             }
@@ -272,7 +276,6 @@ struct ModernExerciseCardView: View {
             RoundedRectangle(cornerRadius: 16)
                 .stroke(Color.white.opacity(0.1), lineWidth: 1)
         )
-        // 完了時は少し薄くして達成感を演出
         .opacity(isCompleted ? 0.6 : 1.0)
         .animation(.spring(), value: isCompleted)
         .shadow(color: Color.black.opacity(0.3), radius: 10, x: 0, y: 5)

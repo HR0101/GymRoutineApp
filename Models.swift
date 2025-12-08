@@ -113,90 +113,90 @@ struct WorkoutRecord: Codable, Identifiable {
 
 // MARK: - データソース (WorkoutData)
 struct WorkoutData {
-    // 基本種目（Assets画像）
-    static let basicExercises: [Exercise] = [
-        Exercise(part: .chest, name: "ベンチプレス", equipment: "パワーラック", targetPart: "大胸筋", imageName: "img_chest_bench_press", imageURL: nil, description: "肩甲骨を寄せ，胸を張った状態でバーを胸の上に下ろして押し上げます．"),
-        Exercise(part: .chest, name: "インクライン・スミス", equipment: "スミスマシン（斜め）", targetPart: "大胸筋上部", imageName: "img_chest_incline_smith", imageURL: nil, description: "ベンチを斜めにし，鎖骨のあたりへバーを下ろします．"),
-        Exercise(part: .chest, name: "チェストプレス", equipment: "チェストプレスマシン", targetPart: "大胸筋", imageName: "img_chest_press_machine", imageURL: nil, description: "マシンを使って安全に胸を追い込みます．"),
-        
-        Exercise(part: .back, name: "ラックプル", equipment: "パワーラック", targetPart: "背中全体", imageName: "img_back_rack_pull", imageURL: nil, description: "膝の高さからバーベルを持ち上げます．ハーフデッドリフトとも呼ばれます．"),
-        Exercise(part: .back, name: "DYロー", equipment: "アイソラテラル DYロー", targetPart: "背中（厚み）", imageName: "img_back_dy_row", imageURL: nil, description: "胸をパッドに当て，肘を後ろへ強く引きます．背中の厚みを作る最強のマシンです．"),
-        Exercise(part: .back, name: "ラットプルダウン", equipment: "ラットプルダウン", targetPart: "背中（広がり）", imageName: "img_back_lat_pulldown", imageURL: nil, description: "バーを鎖骨に向かって引きます．背中を広くする重要種目です．"),
-        
-        Exercise(part: .shoulder, name: "バックプレス", equipment: "スミスマシン（垂直）", targetPart: "三角筋全体", imageName: "img_shoulder_back_press", imageURL: nil, description: "耳の下あたりまでバーを下ろし，真上に押し上げます．"),
-        Exercise(part: .shoulder, name: "ショルダープレス", equipment: "ショルダープレスマシン", targetPart: "三角筋前・中部", imageName: "img_shoulder_press_machine", imageURL: nil, description: "背もたれにしっかり背中をつけ，頭上へ押し上げます．"),
-        Exercise(part: .shoulder, name: "サイドレイズ", equipment: "ダンベル", targetPart: "三角筋中部", imageName: "img_shoulder_side_raise", imageURL: nil, description: "肘を軽く曲げ，小指側から引き上げるイメージで横に開きます．"),
-        Exercise(part: .shoulder, name: "リアデルトフライ", equipment: "ペクトラルフライ/リアデルトイド", targetPart: "三角筋後部", imageName: "img_shoulder_rear_fly", imageURL: nil, description: "パッドに胸を当て，腕を後ろへ大きく開きます．"),
-        
-        Exercise(part: .legs, name: "バーベルスクワット", equipment: "パワーラック", targetPart: "脚全体", imageName: "img_leg_squat", imageURL: nil, description: "太ももが地面と平行になるまで深くしゃがみます．膝がつま先より出過ぎないよう注意．"),
-        Exercise(part: .legs, name: "レッグプレス", equipment: "リニアレッグプレス", targetPart: "脚全体", imageName: "img_leg_press", imageURL: nil, description: "足裏全体でプレートを押し出します．高重量を扱える種目です．"),
-        
-        Exercise(part: .arms, name: "バーベルカール", equipment: "バーベル", targetPart: "上腕二頭筋", imageName: "img_arm_barbell_curl", imageURL: nil, description: "肘の位置を固定し，力こぶを作るようにバーを巻き上げます．"),
-        Exercise(part: .arms, name: "スカルクラッシャー", equipment: "ダンベル＋ベンチ", targetPart: "上腕三頭筋", imageName: "img_arm_skull_crusher", imageURL: nil, description: "仰向けの状態で，おでこの横へダンベルを下ろしてから伸ばします．"),
-        Exercise(part: .arms, name: "ケーブルカール", equipment: "ケーブルマシン", targetPart: "上腕二頭筋", imageName: "img_arm_cable_curl", imageURL: nil, description: "負荷が抜けにくい種目です．ゆっくりと下ろすことを意識しましょう．"),
-        Exercise(part: .arms, name: "プレスダウン", equipment: "ケーブルマシン", targetPart: "上腕三頭筋", imageName: "img_arm_push_down", imageURL: nil, description: "脇を締め，肘を体側に固定したままバーを押し下げます．"),
-        
-        Exercise(part: .abs, name: "レッグレイズ", equipment: "パワーラック（ぶら下がり）", targetPart: "腹直筋下部", imageName: "img_abs_leg_raise", imageURL: nil, description: "反動を使わず，骨盤を丸め込むように脚を持ち上げます．"),
-        Exercise(part: .abs, name: "肘つきレッグレイズ", equipment: "アシストディップ＆チン", targetPart: "腹直筋下部", imageName: "img_abs_captain_chair", imageURL: nil, description: "肘で体を固定して行います．通常のレッグレイズより腹筋に集中しやすい種目です．")
-    ]
     
-    // ダンベル & ベンチ種目
-    static let dumbbellExercises: [Exercise] = [
-        // --- 胸 ---
-        Exercise(part: .chest, name: "ダンベルプレス", equipment: "ダンベル・ベンチ", targetPart: "大胸筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80", description: "ベンチに仰向けになり，ダンベルを押し上げます．バーベルより可動域を広く取れます．"),
-        Exercise(part: .chest, name: "ダンベルフライ", equipment: "ダンベル・ベンチ", targetPart: "大胸筋内側", imageName: "", imageURL: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80", description: "肘を少し曲げた状態で，腕を大きく開いて胸をストレッチさせます．"),
-        
-        // --- 背中 ---
-        Exercise(part: .back, name: "ワンハンドローイング", equipment: "ダンベル・ベンチ", targetPart: "広背筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=400&q=80", description: "片手と片膝をベンチにつき，ダンベルを骨盤の方へ引き上げます．"),
-        Exercise(part: .back, name: "ダンベルプルオーバー", equipment: "ダンベル・ベンチ", targetPart: "広背筋・大胸筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=400&q=80", description: "仰向けの状態で，ダンベルを頭の後ろへ下ろしていきます．縦のストレッチに効果的．"),
+    // MARK: - 1. ユーザー指定のベース種目 (Default Menu)
+    static let baseExercises: [Exercise] = [
+        // --- 背中 (ご指定の内容) ---
+        Exercise(part: .back, name: "DYロー", equipment: "マシン", targetPart: "広背筋・僧帽筋", imageName: "img_back_dy_row", imageURL: nil, description: "胸をパッドに当て、肘を後ろへ強く引きます。背中の厚みを作ります。"),
+        Exercise(part: .back, name: "ラットプルダウン", equipment: "マシン", targetPart: "広背筋", imageName: "img_back_lat_pulldown", imageURL: nil, description: "バーを鎖骨に向かって引きます。背中を広くする重要種目です。"),
+        Exercise(part: .back, name: "ローイングマシン", equipment: "マシン/ケーブル", targetPart: "広背筋", imageName: "", imageURL: "https://www.hos-minamisenri.com/fitness/wp-content/uploads/2016/06/machine11.jpg", description: "座った状態でグリップを腹部へ引きます。"),
 
-        // --- 肩 ---
-        Exercise(part: .shoulder, name: "シーテッドダンベルプレス", equipment: "ダンベル・ベンチ(背もたれ)", targetPart: "三角筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80", description: "座った状態でダンベルを頭上へ押し上げます．反動を使わずに肩に集中できます．"),
-        Exercise(part: .shoulder, name: "アーノルドプレス", equipment: "ダンベル・ベンチ", targetPart: "三角筋前・中部", imageName: "", imageURL: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", description: "手のひらを自分に向けた状態から，回転させながら押し上げます．"),
-
-        // --- 腕 ---
-        Exercise(part: .arms, name: "インクラインカール", equipment: "ダンベル・ベンチ(斜め)", targetPart: "上腕二頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80", description: "背もたれを斜めにしてカールを行います．腕が後ろに残るためストレッチがかかります．"),
-        Exercise(part: .arms, name: "フレンチプレス", equipment: "ダンベル・ベンチ", targetPart: "上腕三頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", description: "頭の後ろでダンベルを上下させます．二の腕の引き締めに最適．"),
-
-        // --- 脚 ---
-        Exercise(part: .legs, name: "ブルガリアンスクワット", equipment: "ダンベル・ベンチ", targetPart: "大臀筋・ハム", imageName: "", imageURL: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80", description: "片足をベンチに乗せて行うスクワット．ヒップアップに非常に効果的です．"),
-        Exercise(part: .legs, name: "ゴブレットスクワット", equipment: "ダンベル", targetPart: "大腿四頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=400&q=80", description: "ダンベルを胸の前で抱えて深くしゃがみます．フォームが安定しやすい種目．")
-    ]
-    
-    // マシン種目 (Web Images)
-    static let machineExercises: [Exercise] = [
-        // --- 胸 ---
-        Exercise(part: .chest, name: "ペクトラルフライ", equipment: "ペクトラルフライ", targetPart: "大胸筋内側", imageName: "", imageURL: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80", description: "腕を閉じる動作で胸の内側を鍛えます．"),
-        Exercise(part: .chest, name: "アイソラテラル インクラインプレス", equipment: "プレートロード", targetPart: "大胸筋上部", imageName: "", imageURL: "https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?w=400&q=80", description: "左右独立して動くマシンで，上部を狙います．"),
-        Exercise(part: .chest, name: "アイソラテラル デクラインプレス", equipment: "プレートロード", targetPart: "大胸筋下部", imageName: "", imageURL: "https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=400&q=80", description: "下の方向へ押し出し，胸の下部を鍛えます．"),
-        // --- 背中 ---
-        Exercise(part: .back, name: "ロー（マシンロー）", equipment: "ローイングマシン", targetPart: "広背筋・僧帽筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=400&q=80", description: "座った状態でグリップを腹部へ引きます．"),
-        Exercise(part: .back, name: "アイソラテラル ワイドプルダウン", equipment: "プレートロード", targetPart: "広背筋外側", imageName: "", imageURL: "https://images.unsplash.com/photo-1605296867304-6f25348061fc?w=400&q=80", description: "ワイドグリップで引き下ろし，背中の広がりを作ります．"),
-        Exercise(part: .back, name: "チンニング（懸垂）", equipment: "アシストディップ＆チン", targetPart: "背中全体", imageName: "", imageURL: "https://images.unsplash.com/photo-1598971639058-211a74a96aea?w=400&q=80", description: "自重またはアシスト付きで懸垂を行います．"),
-        Exercise(part: .back, name: "バックエクステンション", equipment: "バックエクステンションベンチ", targetPart: "脊柱起立筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1532029837066-6e40397e1c82?w=400&q=80", description: "腰背部を鍛えます．反りすぎに注意．"),
-        // --- 肩 ---
-        Exercise(part: .shoulder, name: "リアデルトイド", equipment: "リアデルトイドマシン", targetPart: "三角筋後部", imageName: "", imageURL: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", description: "腕を後ろに開き，肩の後ろ側を鍛えます．"),
-        // --- 脚 ---
-        Exercise(part: .legs, name: "シーテッドレッグプレス", equipment: "レッグプレスマシン", targetPart: "脚全体", imageName: "", imageURL: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80", description: "座った姿勢でウエイトスタックを押し出します．"),
-        Exercise(part: .legs, name: "レッグエクステンション", equipment: "レッグエクステンション", targetPart: "大腿四頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=400&q=80", description: "膝を伸ばす動作で太ももの前側を鍛えます．"),
-        Exercise(part: .legs, name: "レッグカール", equipment: "レッグカールマシン", targetPart: "ハムストリングス", imageName: "", imageURL: "https://images.unsplash.com/photo-1576678927484-cc907957088c?w=400&q=80", description: "膝を曲げる動作で太ももの裏側を鍛えます．"),
-        // --- 腕 ---
-        Exercise(part: .arms, name: "バイセップスカール（マシン）", equipment: "カールマシン", targetPart: "上腕二頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80", description: "マシンを使って肘を曲げます．"),
-        Exercise(part: .arms, name: "シーテッドアームカール", equipment: "プリチャーカールマシン", targetPart: "上腕二頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80", description: "肘をパッドに固定してカールを行います．"),
-        Exercise(part: .arms, name: "ディップス", equipment: "アシストディップ＆チン", targetPart: "上腕三頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1598971639058-211a74a96aea?w=400&q=80", description: "体を押し上げ，二の腕と胸下部を鍛えます．"),
         // --- 腹筋 ---
-        Exercise(part: .abs, name: "アブドミナル", equipment: "アブドミナルマシン", targetPart: "腹直筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80", description: "上体を丸め込み，腹筋を収縮させます．"),
-        Exercise(part: .abs, name: "トーソローテーション", equipment: "ロータリートルソー", targetPart: "腹斜筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80", description: "体幹を捻り，脇腹を鍛えます．"),
-        Exercise(part: .abs, name: "デクラインシットアップ", equipment: "デクラインベンチ", targetPart: "腹直筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80", description: "傾斜のついたベンチで腹筋運動を行います．"),
-        // --- その他 ---
-        Exercise(part: .other, name: "ダンベル（フリー）", equipment: "ダンベル", targetPart: "全身", imageName: "", imageURL: "https://images.unsplash.com/photo-1586401100295-7a8096fd231a?w=400&q=80", description: "ダンベルを用いた自由な種目．"),
-        Exercise(part: .other, name: "ケトルベル", equipment: "ケトルベル", targetPart: "全身", imageName: "", imageURL: "https://images.unsplash.com/photo-1517963879466-e825c2cbd39b?w=400&q=80", description: "スイングなどの全身運動に使用します．")
+        Exercise(part: .abs, name: "レッグレイズ", equipment: "自重・台", targetPart: "腹直筋下部", imageName: "img_abs_leg_raise", imageURL: nil, description: "反動を使わず、骨盤を丸め込むように脚を持ち上げます。"),
+        Exercise(part: .abs, name: "膝つきレッグレイズ", equipment: "自重・台", targetPart: "腹直筋", imageName: "img_abs_captain_chair", imageURL: nil, description: "肘で体を支え、膝を曲げた状態で引き上げます（ニーレイズ）。腰への負担が少ない種目です。"),
+
+        // --- 肩 ---
+        Exercise(part: .shoulder, name: "バックプレス", equipment: "バーベル・スミスマシン", targetPart: "三角筋全体", imageName: "img_shoulder_back_press", imageURL: nil, description: "首の後ろにバーを下ろします。肩の可動域に注意して行いましょう。"),
+        Exercise(part: .shoulder, name: "ショルダープレスマシン", equipment: "マシン", targetPart: "三角筋前・中部", imageName: "img_shoulder_press_machine", imageURL: nil, description: "軌道が安定しているため、安全に高重量を扱えます。"),
+        Exercise(part: .shoulder, name: "サイドレイズ", equipment: "ダンベル", targetPart: "三角筋中部", imageName: "img_shoulder_side_raise", imageURL: nil, description: "反動を使わず、肘から引き上げるイメージで横に開きます。"),
+        Exercise(part: .shoulder, name: "リアデルトイド", equipment: "マシン", targetPart: "三角筋後部", imageName: "img_shoulder_rear_fly", imageURL: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", description: "パッドに胸を当て、腕を後ろへ大きく開いて肩の後ろ側を鍛えます。"),
+
+        // --- 脚 ---
+        Exercise(part: .legs, name: "ダンベルスクワット", equipment: "ダンベル", targetPart: "脚全体", imageName: "", imageURL: "https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=400&q=80", description: "ダンベルを両手に持つか、胸の前で抱えてスクワットを行います。"),
+        Exercise(part: .legs, name: "レッグプレス", equipment: "マシン", targetPart: "脚全体", imageName: "img_leg_press", imageURL: nil, description: "背中をシートに密着させ、足裏全体でプレートを押し出します。"),
+
+        // --- 腕 ---
+        Exercise(part: .arms, name: "インクラインダンベルカール", equipment: "ダンベル・インクラインベンチ", targetPart: "上腕二頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80", description: "傾斜をつけたベンチでカールを行い、二頭筋をストレッチさせます。"),
+        Exercise(part: .arms, name: "スカルクラッシャー", equipment: "バーベル/ダンベル", targetPart: "上腕三頭筋", imageName: "img_arm_skull_crusher", imageURL: nil, description: "仰向けになり、額のあたりへウェイトを下ろして伸ばします。"),
+        Exercise(part: .arms, name: "ケーブルカール", equipment: "ケーブルマシン", targetPart: "上腕二頭筋", imageName: "img_arm_cable_curl", imageURL: nil, description: "ケーブルの張力を利用し、動作中常に負荷をかけ続けます。"),
+        Exercise(part: .arms, name: "ケーブルプレスダウン", equipment: "ケーブルマシン", targetPart: "上腕三頭筋", imageName: "img_arm_push_down", imageURL: nil, description: "肘を固定し、バーを押し下げて三頭筋を収縮させます。"),
+
+        // --- 胸 ---
+        Exercise(part: .chest, name: "ベンチプレス", equipment: "バーベル・ラック", targetPart: "大胸筋", imageName: "img_chest_bench_press", imageURL: nil, description: "胸の基本種目。肩甲骨を寄せ、胸を張って動作します。"),
+        Exercise(part: .chest, name: "ペクトラルフライ", equipment: "マシン", targetPart: "大胸筋内側", imageName: "", imageURL: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80", description: "腕を閉じる動作で胸を収縮させます。"),
+        Exercise(part: .chest, name: "インクラインスミス", equipment: "スミスマシン", targetPart: "大胸筋上部", imageName: "img_chest_incline_smith", imageURL: nil, description: "斜めのベンチで行い、鎖骨付近にバーを下ろして上部を狙います。"),
+        Exercise(part: .chest, name: "チェストプレス", equipment: "マシン", targetPart: "大胸筋", imageName: "img_chest_press_machine", imageURL: nil, description: "マシンを使って安全に胸を追い込みます。")
     ]
     
-    // 【重要】全ての種目を結合したリスト
-    static var allExercises: [Exercise] { basicExercises + dumbbellExercises + machineExercises }
+    // MARK: - 2. その他のライブラリ種目 (ダンベル種目を中心に拡充)
+    static let otherExercises: [Exercise] = [
+        // --- 腕 (ダンベル・バリエーション) ---
+        Exercise(part: .arms, name: "ハンマーカール", equipment: "ダンベル", targetPart: "上腕筋・腕橈骨筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80", description: "手のひらを内側に向けた状態でダンベルを持ち上げます。前腕と力こぶの外側を鍛えます。"),
+        Exercise(part: .arms, name: "リバースカール", equipment: "EZバー/ダンベル", targetPart: "前腕・上腕筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80", description: "手の甲を上に向けてバーを持ち上げます。前腕を太くするのに効果的です。"),
+        Exercise(part: .arms, name: "コンセントレーションカール", equipment: "ダンベル", targetPart: "上腕二頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80", description: "座って太ももの内側に肘を固定し、集中してカールを行います。"),
+        Exercise(part: .arms, name: "ダンベルキックバック", equipment: "ダンベル", targetPart: "上腕三頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", description: "前傾姿勢になり、肘を固定して腕を後ろに伸ばします。二の腕の引き締めに最適です。"),
+        Exercise(part: .arms, name: "フレンチプレス", equipment: "ダンベル(両手)", targetPart: "上腕三頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", description: "頭の後ろでダンベルを上下させます。三頭筋の長頭を強くストレッチできます。"),
+        Exercise(part: .arms, name: "バーベルカール", equipment: "バーベル", targetPart: "上腕二頭筋", imageName: "img_arm_barbell_curl", imageURL: nil, description: "高重量を扱える二頭筋の基本種目です。"),
+        Exercise(part: .arms, name: "ディップス", equipment: "自重/アシスト", targetPart: "上腕三頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1598971639058-211a74a96aea?w=400&q=80", description: "体を押し上げ、二の腕と胸下部を鍛えます。"),
+
+        // --- 肩 (ダンベル・バリエーション) ---
+        Exercise(part: .shoulder, name: "ダンベルフロントレイズ", equipment: "ダンベル", targetPart: "三角筋前部", imageName: "", imageURL: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80", description: "ダンベルを体の前に向かって持ち上げます。"),
+        Exercise(part: .shoulder, name: "アーノルドプレス", equipment: "ダンベル", targetPart: "三角筋前・中部", imageName: "", imageURL: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80", description: "手のひらを自分に向けた状態から、回転させながら押し上げます。"),
+        Exercise(part: .shoulder, name: "ダンベルアップライトロウ", equipment: "ダンベル", targetPart: "三角筋・僧帽筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", description: "ダンベルを体の近くを通るようにして顎の下まで引き上げます。"),
+        Exercise(part: .shoulder, name: "ダンベルシュラッグ", equipment: "ダンベル", targetPart: "僧帽筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80", description: "肩をすくめる動作で首の付け根（僧帽筋）を鍛えます。"),
+
+        // --- 胸 (ダンベル・バリエーション) ---
+        Exercise(part: .chest, name: "ダンベルプレス", equipment: "ダンベル・ベンチ", targetPart: "大胸筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80", description: "ダンベルを使うことで可動域を広くとれます。"),
+        Exercise(part: .chest, name: "ダンベルフライ", equipment: "ダンベル・ベンチ", targetPart: "大胸筋内側", imageName: "", imageURL: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80", description: "ストレッチ種目として非常に効果的です。"),
+        Exercise(part: .chest, name: "デクラインダンベルプレス", equipment: "デクラインベンチ", targetPart: "大胸筋下部", imageName: "", imageURL: "https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=400&q=80", description: "頭側を低くしたベンチでプレスを行い、胸の下部を強調します。"),
+        Exercise(part: .chest, name: "ダンベルプルオーバー", equipment: "ダンベル・ベンチ", targetPart: "大胸筋・広背筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?w=400&q=80", description: "ベンチに仰向けになり、ダンベルを頭の後ろへ下ろします。胸郭を広げる効果があります。"),
+
+        // --- 背中 (ダンベル・バリエーション) ---
+        Exercise(part: .back, name: "ワンハンドローイング", equipment: "ダンベル・ベンチ", targetPart: "広背筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=400&q=80", description: "片手と片膝をベンチにつき、ダンベルを引き上げます。"),
+        Exercise(part: .back, name: "ダンベルデッドリフト", equipment: "ダンベル", targetPart: "脊柱起立筋・ハム", imageName: "", imageURL: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=400&q=80", description: "ダンベルを持って床から立ち上がります。腰への負担がバーベルより調整しやすいです。"),
+        Exercise(part: .back, name: "ラックプル", equipment: "パワーラック", targetPart: "背中全体", imageName: "img_back_rack_pull", imageURL: nil, description: "膝の高さからバーベルを持ち上げます。"),
+        Exercise(part: .back, name: "チンニング（懸垂）", equipment: "自重/アシスト", targetPart: "背中全体", imageName: "", imageURL: "https://images.unsplash.com/photo-1598971639058-211a74a96aea?w=400&q=80", description: "背中の基本種目。広背筋を大きくストレッチさせます。"),
+
+        // --- 脚 (ダンベル・バリエーション) ---
+        Exercise(part: .legs, name: "ダンベルランジ", equipment: "ダンベル", targetPart: "大臀筋・大腿四頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80", description: "ダンベルを持ち、片足を大きく前に踏み込みます。"),
+        Exercise(part: .legs, name: "ダンベルRDL", equipment: "ダンベル", targetPart: "ハムストリングス", imageName: "", imageURL: "https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=400&q=80", description: "膝を軽く曲げたまま上体を倒し、裏ももをストレッチさせます（ルーマニアンデッドリフト）。"),
+        Exercise(part: .legs, name: "ダンベルカーフレイズ", equipment: "ダンベル", targetPart: "下腿三頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=400&q=80", description: "ダンベルを持ち、つま先立ち動作を行います。ふくらはぎを鍛えます。"),
+        Exercise(part: .legs, name: "ゴブレットスクワット", equipment: "ダンベル", targetPart: "大腿四頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=400&q=80", description: "ダンベルを胸の前で抱えて深くしゃがみます。"),
+        Exercise(part: .legs, name: "バーベルスクワット", equipment: "パワーラック", targetPart: "脚全体", imageName: "img_leg_squat", imageURL: nil, description: "BIG3の一つ。下半身全体の筋力アップに不可欠です。"),
+        Exercise(part: .legs, name: "レッグエクステンション", equipment: "マシン", targetPart: "大腿四頭筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=400&q=80", description: "膝を伸ばす動作で太ももの前側を鍛えます。"),
+        Exercise(part: .legs, name: "レッグカール", equipment: "マシン", targetPart: "ハムストリングス", imageName: "", imageURL: "https://images.unsplash.com/photo-1576678927484-cc907957088c?w=400&q=80", description: "膝を曲げる動作で太ももの裏側を鍛えます。"),
+
+        // --- 腹筋 (ダンベル・バリエーション) ---
+        Exercise(part: .abs, name: "ダンベルサイドベント", equipment: "ダンベル", targetPart: "腹斜筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80", description: "片手にダンベルを持ち、体を横に倒してから戻します。くびれ作りに。"),
+        Exercise(part: .abs, name: "アブドミナル", equipment: "マシン", targetPart: "腹直筋", imageName: "", imageURL: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80", description: "マシンを使って負荷をかけながら腹筋を収縮させます。"),
+        
+        // --- その他 ---
+        Exercise(part: .other, name: "ケトルベルスイング", equipment: "ケトルベル", targetPart: "全身", imageName: "", imageURL: "https://images.unsplash.com/photo-1517963879466-e825c2cbd39b?w=400&q=80", description: "瞬発力と体幹を鍛える全身運動です。")
+    ]
     
-    // 【修正】全ての定義済み種目（基本+ダンベル+マシン）を対象にメニューを生成する
+    // 全ての種目
+    static var allExercises: [Exercise] { baseExercises + otherExercises }
+    
     static func getDefaultExercises(for parts: [BodyPart]) -> [Exercise] {
         let sortedParts = parts.sorted { p1, p2 in
             let i1 = BodyPart.allCases.firstIndex(of: p1) ?? 0
@@ -204,9 +204,7 @@ struct WorkoutData {
             return i1 < i2
         }
         var result: [Exercise] = []
-        
-        // ここで必ず `allExercises` を使う（basic + dumbbell + machine）
-        let candidateExercises = allExercises
+        let candidateExercises = baseExercises
         
         for part in sortedParts {
             result.append(contentsOf: candidateExercises.filter { $0.part == part })
